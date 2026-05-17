@@ -1,0 +1,50 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+const { blok } = Astro.props;
+---
+
+<div {...storyblokEditable(blok)} style="display: flex; gap: 2rem; margin-bottom: 3rem; position: relative; text-align: left;">
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <div style="width: 1rem; height: 1rem; border-radius: 50%; background: linear-gradient(to right, #22d3ee, #34d399); border: 4px solid #090d16; z-index: 10;"></div>
+    <div style="width: 2px; flex-grow: 1; background: #1e293b; margin-top: 0.5rem; margin-bottom: -3.5rem;"></div>
+  </div>
+
+  <div style="background: #111827; border: 1px solid #1e293b; padding: 2rem; border-radius: 1.5rem; flex-grow: 1; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 1rem;">
+      <h3 style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin: 0;">
+        {blok.role} <span style="color: #22d3ee; font-weight: 500; font-size: 1.25rem;">@ {blok.company}</span>
+      </h3>
+      <span style="color: #64748b; font-size: 0.95rem; font-weight: 500; background: #1e293b; padding: 0.25rem 0.75rem; border-radius: 2rem;">
+        {blok.duration}
+      </span>
+    </div>
+    <p style="color: #94a3b8; line-height: 1.6; margin: 0; white-space: pre-line; font-size: 1.05rem;">
+      {blok.description}
+    </p>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 768px) {
+    div[style*="display: flex; gap: 2rem;"] {
+      gap: 1rem !important;
+      margin-bottom: 2rem !important;
+    }
+    div[style*="background: #111827;"] {
+      padding: 1.5rem !important;
+    }
+    div[style*="display: flex; flex-wrap: wrap;"] {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 0.5rem !important;
+    }
+    h3 {
+      font-size: 1.25rem !important;
+    }
+    h3 span {
+      font-size: 1.1rem !important;
+      display: block;
+      margin-top: 0.25rem;
+    }
+  }
+</style>

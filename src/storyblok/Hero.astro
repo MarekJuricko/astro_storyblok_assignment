@@ -1,0 +1,93 @@
+---
+import { storyblokEditable } from '@storyblok/astro'
+
+interface Props {
+  blok: {
+    Title?: string;
+    title?: string;
+    Description?: string;
+    description?: string;
+    cta_text?: string;
+    cta_link?: any;
+    image?: any;
+    Image?: any;
+  };
+}
+
+const { blok } = Astro.props;
+
+const title = blok.Title || blok.title || 'Missing Title';
+const description = blok.Description || blok.description || 'Missing Description';
+const ctaText = blok.cta_text || (blok as any).Cta_Text || '';
+const rawImage = blok.image || blok.Image;
+
+// Vyčistenie odkazu na GitHub
+const linkUrl = blok.cta_link?.url || blok.cta_link?.cached_url || (typeof blok.cta_link === 'string' ? blok.cta_link : '#');
+
+const imageUrl = typeof rawImage === 'string' 
+  ? rawImage 
+  : rawImage?.filename || rawImage?.url || '';
+---
+
+<section 
+  {...storyblokEditable(blok)} 
+  style="background: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 40%, #0b0f19 100%); color: #ffffff; padding: 6rem 4rem; border-radius: 2rem; margin: 4rem auto; max-width: 88rem; border: 1px solid rgba(99, 102, 241, 0.15); box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.5); box-sizing: border-box;"
+>
+  <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 5rem; align-items: center; justify-content: space-between;">
+    
+    <div style="flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 1.75rem; max-width: 42rem;">
+      <h1 style="font-size: 4rem; font-weight: 900; letter-spacing: -0.04em; margin: 0; background: linear-gradient(to right, #22d3ee, #34d399, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; line-height: 1.15;">
+        {title}
+      </h1>
+      
+      <p style="font-size: 1.25rem; color: #94a3b8; line-height: 1.7; margin: 0;">
+        {description}
+      </p>
+      
+      {ctaText && (
+        <div style="margin-top: 0.5rem;">
+          <a href={linkUrl} target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">
+            <button style="background: linear-gradient(to right, #22d3ee, #34d399); color: #0f172a; font-weight: 800; padding: 1rem 2.5rem; border-radius: 0.75rem; border: none; cursor: pointer; font-size: 1.125rem; box-shadow: 0 10px 20px -3px rgba(34, 211, 238, 0.3); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 15px 25px -3px rgba(34, 211, 238, 0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px -3px rgba(34, 211, 238, 0.3)';">
+              {ctaText}
+            </button>
+          </a>
+        </div>
+      )}
+    </div>
+
+    {imageUrl && (
+      <div style="flex: 1; min-width: 320px; display: flex; justify-content: center; align-items: center;">
+        <img 
+          src={imageUrl} 
+          alt={title || 'Hero image'} 
+          style="width: 100%; max-width: 580px; height: auto; border-radius: 1.5rem; box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); object-fit: cover;"
+        />
+      </div>
+    )}
+    
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    section {
+      padding: 3rem 1.5rem !important;
+      margin: 1.5rem auto !important;
+    }
+    section > div {
+      flex-direction: column !important;
+      gap: 3rem !important;
+      text-align: center !important;
+    }
+    h1 {
+      font-size: 2.5rem !important;
+    }
+    p {
+      font-size: 1.1rem !important;
+    }
+    div[style*="max-width: 42rem"] {
+      max-width: 100% !important;
+      align-items: center !important;
+    }
+  }
+</style>

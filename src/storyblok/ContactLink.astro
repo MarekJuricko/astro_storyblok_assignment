@@ -1,0 +1,37 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+const { blok } = Astro.props;
+
+const label = blok.label || 'Odkaz';
+const isPrimary = blok.is_primary;
+
+let href = '#';
+
+if (blok.asset?.filename) {
+  // 1. 'asset' (e.g CV PDF)
+  href = blok.asset.filename;
+} else if (blok.link?.url) {
+  // 2. URL (e.g. LinkedIn)
+  href = blok.link.url;
+} else if (typeof blok.link === 'string' && blok.link !== '') {
+  // 3. return as string
+  href = blok.link;
+}
+
+const buttonStyle = isPrimary
+  ? "background: #ffffff; color: #0f172a; border: 1px solid #ffffff;"
+  : "background: transparent; color: #ffffff; border: 1px solid #334155;";
+---
+
+<a 
+  {...storyblokEditable(blok)}
+  href={href} 
+  target="_blank" 
+  rel="noopener noreferrer" 
+  style={`text-decoration: none; display: inline-block; font-weight: 700; padding: 0.875rem 2rem; border-radius: 0.75rem; font-size: 1rem; transition: all 0.2s ease; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); ${buttonStyle}`}
+  onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#22d3ee';"
+  onmouseout="this.style.transform='translateY(0)'; this.style.borderColor=this.getAttribute('data-border');"
+  data-border={isPrimary ? '#ffffff' : '#334155'}
+>
+  {label}
+</a>

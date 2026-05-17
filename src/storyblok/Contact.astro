@@ -1,0 +1,31 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+import StoryblokComponent from '@storyblok/astro/StoryblokComponent.astro';
+const { blok } = Astro.props;
+
+const title = blok.title || 'Máš záujem o spoluprácu?';
+const description = blok.description || 'Ozvi sa mi.';
+---
+
+<section 
+  {...storyblokEditable(blok)} 
+  id="kontakt" 
+  style="max-width: 88rem; width: 100%; margin: 6rem auto 2rem auto; padding: 0 2rem; box-sizing: border-box;"
+>
+  <div style="background: linear-gradient(135deg, #0b0f19 0%, #111827 100%); border: 1px solid #1e293b; padding: 4rem 2rem; border-radius: 2rem; text-align: center; box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);">
+    <h2 style="font-size: 2.25rem; font-weight: 800; margin: 0 0 1rem 0; color: #ffffff;">
+      {title}
+    </h2>
+    <p style="color: #94a3b8; font-size: 1.125rem; max-width: 32rem; margin: 0 auto 2.5rem auto; line-height: 1.6;">
+      {description}
+    </p>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: center; margin-top: 2rem;">
+      {
+        blok.links?.map((nestedBlok) => {
+          return <StoryblokComponent blok={nestedBlok} />;
+        })
+      }
+    </div>
+  </div>
+</section>

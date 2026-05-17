@@ -1,0 +1,20 @@
+---
+import StoryblokComponent from '@storyblok/astro/StoryblokComponent.astro';
+import { storyblokEditable } from '@storyblok/astro'; 
+const { blok } = Astro.props;
+---
+
+<div 
+  {...storyblokEditable(blok)}
+  style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 88rem; margin: 4rem auto; padding: 0 2rem; box-sizing: border-box;"
+>
+	{
+		blok.columns?.map((nestedBlok) => {
+			return (
+				<div style="display: flex; flex-direction: column; height: 100%;">
+					<StoryblokComponent blok={nestedBlok} />
+				</div>
+			);
+		})
+	}
+</div>

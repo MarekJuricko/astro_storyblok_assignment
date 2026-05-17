@@ -1,0 +1,35 @@
+---
+import { storyblokEditable } from '@storyblok/astro';
+import StoryblokComponent from '@storyblok/astro/StoryblokComponent.astro';
+const { blok } = Astro.props;
+---
+
+<section 
+  {...storyblokEditable(blok)}
+  style="max-width: 88rem; margin: 6rem auto; padding: 0 2rem; box-sizing: border-box;"
+>
+  <h2 style="font-size: 2.5rem; font-weight: 800; color: #ffffff; margin-bottom: 3rem; text-align: left; letter-spacing: -0.03em;">
+    {blok.title || 'Pracovné skúsenosti'}
+  </h2>
+
+  <div style="display: flex; flex-direction: column; position: relative;">
+    {
+      blok.items?.map((nestedBlok) => {
+        return <StoryblokComponent blok={nestedBlok} />;
+      })
+    }
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    section {
+      margin: 4rem auto !important;
+      padding: 0 1.5rem !important;
+    }
+    h2 {
+      font-size: 2rem !important;
+      margin-bottom: 2rem !important;
+    }
+  }
+</style>

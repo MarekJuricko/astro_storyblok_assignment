@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+/* Povieme Tailwindu v4, kde presne má hľadať tvoje CSS triedy */
+@source "../**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}";
+@source "../../storyblok/**/*.{astro,html,js,jsx,ts,tsx}";

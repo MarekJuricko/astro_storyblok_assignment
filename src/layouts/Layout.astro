@@ -1,0 +1,36 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" style="background-color: #090d16; color: #f8fafc; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; scroll-behavior: smooth;">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Marek Juričko | Software Developer Portfolio</title>
+	</head>
+	<body style="margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column; background-color: #090d16;">
+		
+		<header style="width: 100%; border-bottom: 1px solid #1e293b; background-color: rgba(9, 13, 22, 0.8); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 50; box-sizing: border-box;">
+			<div style="max-width: 88rem; margin: 0 auto; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center;">
+				<div style="font-size: 1.25rem; font-weight: 800; background: linear-gradient(to right, #22d3ee, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+					MJ.DEV
+				</div>
+				<nav style="display: flex; gap: 2rem; align-items: center;">
+					<a href="#" style="color: #f8fafc; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#f8fafc'">Domov</a>
+					<a href="#skusenosti" style="color: #94a3b8; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#94a3b8'">Skúsenosti</a>
+					<a href="#kontakt" style="color: #94a3b8; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#94a3b8'">Kontakt</a>
+				</nav>
+			</div>
+		</header>
+
+		<main style="width: 100%; flex-grow: 1; box-sizing: border-box;">
+			<slot />
+		</main>
+
+		<footer style="text-align: center; padding: 2rem 0; font-size: 0.875rem; color: #475569; border-top: 1px solid #1e293b; margin-top: 4rem;">
+			All rights reserved © {currentYear} · Košice, Slovakia
+		</footer>
+
+	</body>
+</html>

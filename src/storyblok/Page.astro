@@ -1,0 +1,16 @@
+---
+import StoryblokComponent from '@storyblok/astro/StoryblokComponent.astro';
+import { storyblokEditable } from '@storyblok/astro';
+const { blok } = Astro.props;
+---
+
+<main 
+  {...storyblokEditable(blok)}
+  style="padding: 2rem 0; box-sizing: border-box;"
+>
+	{
+		blok.body?.map((nestedBlok) => {
+			return <StoryblokComponent blok={nestedBlok} />;
+		})
+	}
+</main>
